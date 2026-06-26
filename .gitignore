@@ -1,0 +1,18 @@
+# Raw and cached dataset files (download via scripts/download_data.py)
+data/*.gz
+data/*.npz
+
+# Training checkpoint (large, regeneratable by re-running training)
+results/checkpoint.pkl
+results/test_predictions.npz
+results/train_log.txt
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# OS / editor
+.DS_Store
+.vscode/
