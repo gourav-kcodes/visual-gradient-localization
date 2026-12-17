@@ -1,6 +1,6 @@
 """
 Grad-CAM, implemented on top of our own from-scratch backward pass
-(Selvaraju et al., 2017) -- no PyTorch, no autograd library.
+(Selvaraju et al., 2017).
 
 The core idea: to see which spatial regions of a conv feature map
 drove a particular class prediction, we need d(class_logit)/d(feature_map).
