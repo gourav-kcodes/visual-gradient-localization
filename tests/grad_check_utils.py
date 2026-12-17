@@ -5,7 +5,7 @@ For every parameter and every input, we perturb a single scalar by +-eps,
 re-run the forward pass, and compare the resulting finite-difference
 derivative against the analytical gradient produced by backward().
 This is the standard way to prove a from-scratch backprop implementation
-is actually correct, not just "runs without crashing".
+is actually correct.
 """
 import numpy as np
 
