@@ -1,12 +1,6 @@
 """
 Trains the from-scratch numpy CNN on Fashion-MNIST end to end.
 
-Supports checkpoint/resume: if a checkpoint exists, training continues
-from the last completed epoch. This makes it easy to run in short bursts
-(e.g. on a free Colab/Kaggle session, or anywhere with a wall-clock limit)
-without losing progress -- the same pattern you'd use for any long job on
-a constrained compute budget.
-
 Usage:
     python scripts/train_fashion_mnist.py --epochs 10
     python scripts/train_fashion_mnist.py --epochs 10   # run again, resumes automatically
