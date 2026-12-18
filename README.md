@@ -1,26 +1,23 @@
-# CNN From Scratch: A NumPy Deep Learning Engine + Grad-CAM Localization
+# A NumPy Deep Learning Engine + Grad-CAM Localization
 
 [![tests](https://github.com/<your-username>/cnn-from-scratch/actions/workflows/tests.yml/badge.svg)](https://github.com/<your-username>/cnn-from-scratch/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-A convolutional neural network framework built from scratch in NumPy --
+A convolutional neural network framework built from scratch in NumPy,
 no PyTorch, no TensorFlow, no autograd library anywhere in the core engine.
 Every forward pass, every backward pass, and every gradient in this repo
 is hand-derived and hand-implemented, and then proven correct against
-numerical differentiation rather than just trusted to "look about right."
+numerical differentiation."
 
 On top of the engine: a real training run on Fashion-MNIST (**90.41% test
 accuracy**), and a from-scratch implementation of **Grad-CAM**, used here
-for weakly-supervised object localization -- drawing bounding boxes around
+for weakly-supervised object localization, drawing bounding boxes around
 the regions a prediction actually depended on, with no bounding-box labels
 ever used in training.
 
 ## Why this project exists
 
-Most "CNN from scratch" repos on GitHub stop at "it trains and the loss
-goes down." That's a weak correctness signal -- a network with a subtly
-wrong backward pass can often still learn *something*, just worse than it
-should. This project is built around a stronger standard: every layer's
+This project is built around a stronger standard: every layer's
 backward pass is checked against numerical (finite-difference) gradients
 before it's trusted, the same way you'd verify a gradient implementation
 in a research setting. Two real bugs were caught this way during
@@ -51,13 +48,11 @@ upper-body garments (Shirt, Pullover, Coat, T-shirt) are mutually
 confusable (75-85% each), while structurally distinct classes (Trouser,
 Bag, Sneaker, Sandal, Ankle boot) are all >95%. This is the same confusion
 pattern reported across the broader Fashion-MNIST benchmark literature,
-which is a good sanity check that the model learned real visual structure
-rather than some dataset artifact.
+which is a good sanity check that the model learned real visual structure.
 
 ## Correctness verification
 
-The core claim of a "from scratch" project is that the math is actually
-right, not just that training converges. This is checked two ways:
+This is checked two ways:
 
 1. **Per-layer gradient checking** (`tests/test_gradients.py`): for every
    layer (`Conv2D` with and without padding/stride, `MaxPool2D`, `Dense`,
@@ -155,8 +150,6 @@ exactly where it left off (`--max_seconds` caps a single run's wall time
 if you need to budget it explicitly).
 
 ## Limitations
-
-Stated honestly, not hidden:
 
 - **No GPU acceleration.** Pure NumPy means everything is CPU-bound; this
   doesn't scale to ImageNet-sized images or deep ResNet-style
