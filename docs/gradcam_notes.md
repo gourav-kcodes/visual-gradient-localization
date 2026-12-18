@@ -16,7 +16,7 @@ default, and what's shown in `results/gradcam_localization.png`.
 
 ## Why the deeper layer shows a border effect
 
-This is a real, measurable pattern, not an implementation bug -- it was
+This is a real measurable pattern, it was
 checked quantitatively (mean heatmap intensity in the outer 3-pixel border
 ring vs. the rest of the image) before settling on the shallow layer for
 the main figure, and the gradient computation itself is the same
@@ -29,7 +29,7 @@ almost all the time. A convolution applied to an all-zero patch still
 produces `output = bias` after the dot product term vanishes. If a
 particular channel in the second conv layer has learned a positive bias,
 it will activate at a roughly *constant*, data-independent level
-specifically over the regions that are reliably zero across the dataset --
+specifically over the regions that are reliably zero across the dataset 
 i.e. the corners -- regardless of what garment is actually present. Because
 the second conv layer sits after one pooling stage, it has a larger
 effective receptive field and more capacity to develop this kind of
@@ -39,10 +39,7 @@ This is a known general phenomenon with zero-padded CNNs (sometimes
 discussed under "padding/boundary artifacts"); architectural mitigations
 exist (e.g. reflection padding, or excluding border units from
 global-average-pool based attribution) but are out of scope here. We treat
-it as an honest limitation rather than something to hide: a from-scratch
-project is exactly the place to surface this directly rather than only
-showing the cherry-picked clean examples.
-
+it as an limitation.
 ## Practical takeaway
 
 For this architecture, shallow-layer Grad-CAM is the more trustworthy
