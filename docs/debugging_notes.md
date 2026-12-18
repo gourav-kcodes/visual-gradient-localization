@@ -1,9 +1,7 @@
 # Debugging notes
 
 Documenting two real bugs caught during development, both surfaced by the
-test suite rather than by visual inspection of training curves -- which is
-the whole point of having gradient checks and integration tests for a
-from-scratch implementation.
+test suite.
 
 ## Bug 1: cross-module RNG state leakage in tests
 
