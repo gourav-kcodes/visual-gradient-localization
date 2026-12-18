@@ -78,7 +78,7 @@ Full derivation of the trickiest backward pass (im2col-based Conv2D) is in
 score with respect to a convolutional feature map. Since this project's
 `backward()` already computes exact gradients, Grad-CAM falls out as a
 ~50-line module (`numpy_cnn/gradcam.py`) that runs backward only through
-the layers *after* the target feature map -- no extra framework needed.
+the layers *after* the target feature map.
 
 Thresholding the resulting heatmap gives a bounding box: a
 **weakly-supervised localization** result, despite the model never seeing
@@ -87,7 +87,7 @@ a single bounding-box label during training.
 ![Grad-CAM localization](results/gradcam_localization.png)
 
 The heatmaps and boxes consistently land on the class-discriminative
-region rather than the whole garment -- bag *handles*, the gap between
+region rather than the whole garment - bag *handles*, the gap between
 trouser *legs*, dress *hems*, boot *openings*. This is also where the
 project's most interesting honest finding came from: a deeper conv layer
 gives measurably more border-biased heatmaps than the shallow layer used
