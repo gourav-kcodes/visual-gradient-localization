@@ -21,7 +21,7 @@ This project is built around a stronger standard: every layer's
 backward pass is checked against numerical (finite-difference) gradients
 before it's trusted, the same way you'd verify a gradient implementation
 in a research setting. Two real bugs were caught this way during
-development (see [`docs/debugging_notes.md`](docs/debugging_notes.md)) --
+development (see [`docs/debugging_notes.md`](docs/debugging_notes.md)) -
 neither would have been visible just by watching the loss curve.
 
 ## Results
@@ -61,8 +61,7 @@ This is checked two ways:
    pass at relative error <1e-5.
 2. **End-to-end integration check** (`tests/test_model.py`): the same
    check, but for a full multi-layer model plus the softmax
-   cross-entropy loss, proving the *composition* of layers is correct,
-   not just each one in isolation.
+   cross-entropy loss, proving the *composition* of layers is correct.
 
 ```bash
 python -m pytest tests/ -v
