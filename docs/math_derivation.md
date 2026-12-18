@@ -63,11 +63,6 @@ each pixel's gradient is the **sum** of its contributions across every
 patch it appeared in. This scatter-add is exactly what `col2im` does; it's
 the mirror image of `im2col`, using `np.add.at` instead of plain indexing.
 
-This is the step that's easiest to implement wrong (e.g. silently
-overwriting instead of accumulating at overlapping positions) -- and it's
-exactly the kind of bug a gradient check catches immediately, but that
-"the code runs and produces *some* numbers" would never reveal.
-
 ## MaxPool backward
 
 Maxpool's forward keeps only the largest value in each window. Its
@@ -88,4 +83,4 @@ creates several interacting terms. The implementation in
 `layers.py::BatchNorm2D.backward` follows the standard closed-form
 derivation (see Ioffe & Szegedy, 2015, appendix), and -- as with every
 other layer -- its correctness here is established empirically by the
-gradient-check test, not by trusting the algebra alone.
+gradient-check test.
