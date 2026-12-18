@@ -7,7 +7,7 @@ A convolutional neural network framework built from scratch in NumPy,
 no PyTorch, no TensorFlow, no autograd library anywhere in the core engine.
 Every forward pass, every backward pass, and every gradient in this repo
 is hand-derived and hand-implemented, and then proven correct against
-numerical differentiation."
+numerical differentiation.
 
 On top of the engine: a real training run on Fashion-MNIST (**90.41% test
 accuracy**), and a from-scratch implementation of **Grad-CAM**, used here
@@ -143,23 +143,17 @@ python scripts/make_plots.py
 python scripts/gradcam_visualization.py
 ```
 
-Training is checkpoint/resumable -- if interrupted (or run in short bursts
-on a time-limited environment like a free Colab/Kaggle session), simply
-re-running `train_fashion_mnist.py` with the same `--epochs` picks up
-exactly where it left off (`--max_seconds` caps a single run's wall time
-if you need to budget it explicitly).
-
 ## Limitations
 
 - **No GPU acceleration.** Pure NumPy means everything is CPU-bound; this
   doesn't scale to ImageNet-sized images or deep ResNet-style
   architectures in reasonable time.
 - **im2col memory overhead.** The im2col transform trades memory for
-  speed -- it materializes overlapping patches explicitly, so memory use
+  speed, it materializes overlapping patches explicitly, so memory use
   grows with kernel size and image resolution faster than a true
   convolution implementation would need.
 - **Grad-CAM border effect at deeper layers.** Documented in
-  [`docs/gradcam_notes.md`](docs/gradcam_notes.md) -- the deeper conv
+  [`docs/gradcam_notes.md`](docs/gradcam_notes.md), the deeper conv
   layer's heatmaps are measurably more biased toward image corners,
   likely a zero-padding boundary artifact rather than a code bug (verified
   via gradient checks), but a real limitation of this architecture
